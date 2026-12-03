@@ -7,7 +7,7 @@ This repo will be where I post work and track assignments for MTEC1201.
 ### Projects
 - [Short Study 1](./SS1-CollinM): done
 - [Short Study 2](./SS2-CollinM): done
-- [Short Study 3](./SS3-CollinM) (Creating Uncertainty): done, turned in late 12/3
+- [Short Study 3](./SS3-CollinM) (Creating Uncertainty): done, turned in late 12/2
 - [Short Study 4](./SS4-CollinM): done, later expanded into the Midterm Project
 - [Midterm Project (WIP)](./Midterm_WIP_CollinM): done
 - [Midterm Project (Final)](./Midterm_Final_CollinM): done
