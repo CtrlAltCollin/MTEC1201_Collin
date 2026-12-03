@@ -1,7 +1,7 @@
 /* Collin McQuade
 Title: Pumpkin Evolution Background 
 Theme: Jack-o-lantern / Halloween series — the pumpkin's face changes
-mood depending on what key you press, and its eyes follow your mouse. It also now thinks about candy, and the background changes to match the pumpkin's mood.
+mood depending on what key you press, and its eyes follow your mouse. It also now thinks about candy, and the background changes to match the candy it is thinking about.
 Instructions: press SPACE to begin. Press 1 for a normal face, 2 for
 an angry face, 3 for a surprised face. C will make the pumpkin think about candy. Press E to end, press R to
 restart from the beginning.
