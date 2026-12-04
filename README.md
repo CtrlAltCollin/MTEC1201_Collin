@@ -16,7 +16,7 @@ This repo will be where I post work and track assignments for MTEC1201.
 - [Short Study 6](./SS6-CollinM) (Arrays): done, turned in late 12/3
 - [Short Study 7](./SS7-CollinM) (Object Oriented Programming): done
 - [Final Project Proposal](./FinalProject_Proposal): submitted 11/20
-- [Final Project WIP1](./Final-WIP1-CollinM): submitted 12/4
+- [Final Project WIP1](./Final-WIP1-CollinM): submitted 12/3
 
 ### Interests
 - Traditional arts
