@@ -1,14 +1,16 @@
 // Collin McQuade
-//Final Project WIP2
+// Final Project WIP2
 // Title: Portfolio Map
 // Building from: Short Study 7
-// Click and drag to pan around the canvas.
-// for a pannable-world camera system, which this project will expand on.
 //
-// Sources:
-// translate() - p5js.org/reference/p5/translate
+// Instructions:
+// Click and drag to move around space.
+// Hover over a black hole to light it up.
+// Click a black hole to open it, then click the X to close it.
+//
+// Sources
 // mouseDragged() - p5js.org/reference/p5/mouseDragged
-// pmouseX / pmouseY - p5js.org/reference/p5/pmouseX, p5js.org/reference/p5/pmouseY
+// for...of loop - developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
 
 let camX = 0;
 let camY = 0;
