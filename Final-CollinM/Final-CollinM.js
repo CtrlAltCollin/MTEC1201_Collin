@@ -7,10 +7,16 @@
 // Click and drag to move around space.
 // Hover over a black hole to light it up.
 // Click a black hole to open it, then click the X to close it.
+// R resets the project to the cover screen and locks all black holes again. ( i need to add that instruction on the cover screen)
 //
+// Sources
 // Sources
 // mouseDragged() - p5js.org/reference/p5/mouseDragged
 // for...of loop - developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
+// colorMode() - p5js.org/reference/p5/colorMode
+// arc() - p5js.org/reference/p5/arc
+// keyPressed() - p5js.org/reference/p5/keyPressed
+// abs() - p5js.org/reference/p5/abs
 
 let camX = 0;
 let camY = 0;
