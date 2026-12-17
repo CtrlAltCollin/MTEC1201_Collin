@@ -20,9 +20,9 @@ let selectedSpot = null;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
-spots.push(new PortfolioSpot(300, 300, 120, 120, 200, "Project 1", "Short description for project 1."));
-spots.push(new PortfolioSpot(600, 150, 160, 160, 300, "Project 2", "Short description for project 2."));
-spots.push(new PortfolioSpot(100, 450, 140, 140, 60, "Project 3", "Short description for project 3."));
+  spots.push(new PortfolioSpot(250, 280, 180, 100, 200, "Work Space", "Projects and career work I've built."));
+  spots.push(new PortfolioSpot(950, 120, 210, 115, 300, "Art Space", "Drawings, designs, and creative pieces."));
+  spots.push(new PortfolioSpot(-250, 680, 190, 105, 60, "Skill Space", "Tools, software, and skills I use."));
 }
 
 function windowResized() {
@@ -37,7 +37,7 @@ function drawGrid() {
   let endY = height - camY;
   for (let x = startX; x < endX; x += 90) {
     for (let y = startY; y < endY; y += 90) {
-      //make dots near the center of the screen bigger than dots farther away,
+      // make dots near the center of the screen bigger than dots farther away,
       // creating a bulging, sphere-like illusion instead of a flat grid
       let screenX = x + camX;
       let screenY = y + camY;
@@ -52,9 +52,9 @@ function drawGrid() {
 
 function mouseDragged() {
   if (currentScreen === "map") {
-  // move the camera by the distance the mouse has moved since the last frame
-  camX += mouseX - pmouseX;
-  camY += mouseY - pmouseY;
+    // move the camera by the distance the mouse has moved since the last frame
+    camX += mouseX - pmouseX;
+    camY += mouseY - pmouseY;
   }
 }
 
@@ -89,8 +89,8 @@ function mousePressed() {
       currentScreen = "info";
     }
   } else if (currentScreen === "info") {
-    let d = dist(mouseX, mouseY, width / 2 + 270, height / 2 - 170);
-    if (d < 20) {
+    let d = dist(mouseX, mouseY, width - 40, 40);
+    if (d < 25) {
       currentScreen = "map";
     }
   }
@@ -103,7 +103,7 @@ function restartProject() {
   camY = 0;
   for (let spot of spots) {
     spot.unlocked = false;
-  }   
+  }
 }
 
 function keyPressed() {
@@ -178,6 +178,62 @@ function draw() {
     textSize(16);
     text("Target", width / 2 - 110, height / 2 + 105);
     text("Your Guess", width / 2 + 110, height / 2 + 105);
+  } else if (currentScreen === "info") {
+    // Full-screen white gallery room
+    background(245);
+
+    // Light gray floor
+    rectMode(CORNER);
+    noStroke();
+    fill(225);
+    rect(0, height * 0.68, width, height * 0.32);
+
+    // Room corner lines for depth
+    stroke(200);
+    strokeWeight(2);
+    line(width * 0.15, 0, width * 0.15, height * 0.68);
+    line(width * 0.85, 0, width * 0.85, height * 0.68);
+    line(width * 0.15, height * 0.68, width * 0.85, height * 0.68);
+    line(width * 0.15, height * 0.68, 0, height);
+    line(width * 0.85, height * 0.68, width, height);
+
+    // Left pedestal + simple bust statue
+    rectMode(CENTER);
+    stroke(185);
+    strokeWeight(2);
+    fill(235);
+    rect(width * 0.22, height * 0.72, 70, 120);
+    fill(252);
+    ellipse(width * 0.22, height * 0.72 - 78, 46, 28);
+    circle(width * 0.22, height * 0.72 - 108, 34);
+
+    // Right pedestal + simple sculpture
+    fill(235);
+    rect(width * 0.78, height * 0.72, 70, 120);
+    fill(252);
+    rect(width * 0.78, height * 0.72 - 85, 28, 50);
+    circle(width * 0.78, height * 0.72 - 122, 32);
+
+    // Framed centerpiece on the back wall
+    fill(255);
+    stroke(50);
+    strokeWeight(4);
+    rect(width / 2, height * 0.42, 320, 210);
+
+    noStroke();
+    fill(230);
+    rect(width / 2, height * 0.42, 290, 180);
+
+    // Room name
+    fill(30);
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text(selectedSpot.title, width / 2, height * 0.14);
+
+    // Top-right X button to leave the room
+    fill(30);
+    textSize(32);
+    text("X", width - 40, 40);
   }
 }
 
@@ -194,14 +250,28 @@ class PortfolioSpot {
     this.unlocked = false;
   }
   // draws this spot at its atored postion and size in the wold.
-  display() {
+ display() {
+    push();
+    translate(this.x, this.y);
+
+    // Outer oval black hole
     stroke(170, 90, 255);
     strokeWeight(6);
-    circle(this.x, this.y, this.w);
+    ellipse(0, 0, this.w, this.h);
+
+    // Spinning swirl inside
+    noFill();
+    stroke(210, 150, 255);
+    strokeWeight(3);
+    let a = frameCount * 0.03;
+    arc(0, 0, this.w * 0.72, this.h * 0.72, a, a + PI);
+    arc(0, 0, this.w * 0.45, this.h * 0.45, a + 1.5, a + 1.5 + PI);
+    arc(0, 0, this.w * 0.2, this.h * 0.2, a + 3, a + 3 + PI);
+
+    pop();
   }
 
-  // returns true if the mouse is currently over this spot, false otherwise
-  isHovered() {
+isHovered() {
     let worldMouseX = mouseX - camX;
     let worldMouseY = mouseY - camY;
     let d = dist(worldMouseX, worldMouseY, this.x, this.y);
