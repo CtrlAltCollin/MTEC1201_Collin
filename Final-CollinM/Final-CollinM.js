@@ -10,7 +10,6 @@
 // R resets the project to the cover screen and locks all black holes again. ( i need to add that instruction on the cover screen)
 //
 // Sources
-// Sources
 // mouseDragged() - p5js.org/reference/p5/mouseDragged
 // for...of loop - developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
 // colorMode() - p5js.org/reference/p5/colorMode
